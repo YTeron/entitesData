@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ComboBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.ItogEntity.server.EntitiesController"
+      spacing="10">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Поиск + фильтр -->
+    <HBox spacing="10">
+        <TextField fx:id="searchField" promptText="Поиск по имени/описанию..."
+                   HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="filterCombo" prefWidth="150"/>
+    </HBox>
+
+    <!-- Кнопки CRUD -->
+    <HBox spacing="10">
+        <Button text="Создать"  onAction="#onCreate"/>
+        <Button text="Изменить" onAction="#onEdit"/>
+        <Button text="Удалить"  onAction="#onDelete"/>
+        <Button text="Обновить" onAction="#onRefresh"/>
+    </HBox>
+
+    <!-- Таблица -->
+    <TableView fx:id="tableView" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idColumn"          text="ID"/>
+            <TableColumn fx:id="nameColumn"        text="Имя"/>
+            <TableColumn fx:id="descriptionColumn" text="Описание"/>
+            <TableColumn fx:id="createdAtColumn"   text="Создано"/>
+            <TableColumn fx:id="updatedAtColumn"   text="Обновлено"/>
+        </columns>
+    </TableView>
+
+    <!-- Пагинация -->
+    <HBox spacing="10" alignment="CENTER">
+        <Button fx:id="prevButton" text="← Назад" onAction="#onPrevPage"/>
+        <Label fx:id="pageLabel" text="Страница 1 из 1"/>
+        <Button fx:id="nextButton" text="Вперёд →" onAction="#onNextPage"/>
+    </HBox>
+
+</VBox>

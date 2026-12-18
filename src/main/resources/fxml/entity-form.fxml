@@ -1,0 +1,32 @@
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Button?>
+<GridPane xmlns="http://javafx.com/javafx"
+          xmlns:fx="http://javafx.com/fxml"
+          fx:controller="com.example.ItogEntity.server.EntityFormController"
+          hgap="10" vgap="10">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <Label text="Название:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+    <TextField fx:id="nameField" GridPane.rowIndex="0" GridPane.columnIndex="1"
+               promptText="от 3 до 50 символов"/>
+
+    <Label text="Описание:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+    <TextArea fx:id="descriptionField" GridPane.rowIndex="1" GridPane.columnIndex="1"
+              prefRowCount="4" promptText="до 255 символов" wrapText="true"/>
+
+    <Label fx:id="errorLabel" GridPane.rowIndex="2" GridPane.columnIndex="0"
+           GridPane.columnSpan="2" style="-fx-text-fill: red;"/>
+
+    <HBox spacing="10" GridPane.rowIndex="3" GridPane.columnIndex="1"
+          alignment="CENTER_RIGHT">
+        <Button text="Сохранить" onAction="#onSave" defaultButton="true"/>
+        <Button text="Отмена" onAction="#onCancel" cancelButton="true"/>
+    </HBox>
+</GridPane>
