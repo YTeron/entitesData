@@ -11,7 +11,7 @@
 
 ### 1. Быстрый старт
 
-[Скачать последний релиз](https://github.com/YTeron/ItogEntity/releases/tag/1.0.0_version)
+[Скачать последний релиз](https://github.com/YTeron/entitesData/releases)
 
 ### 2. Клонирование репозитория
 
